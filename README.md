@@ -24,6 +24,8 @@ Deploy the backend and frontend as separate services and provision a MySQL datab
 
 Set the backend environment variables from `backend/.env.example` in the backend hosting dashboard, including `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and a unique `JWT_SECRET`.
 
+Set `FRONTEND_URL` to the public frontend URL after it has been created. Additional frontend origins may be comma-separated.
+
 Set `NEXT_PUBLIC_API_URL` in the frontend hosting dashboard to the public backend URL (for example, `https://your-backend.example.com`). The frontend proxies `/api/*` and `/uploads/*` to that backend. Set it before building the frontend.
 
 Never commit real `.env` files or put database credentials in frontend environment variables. The email features remain unavailable until SMTP settings are configured.
