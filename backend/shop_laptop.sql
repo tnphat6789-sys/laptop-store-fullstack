@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS laptop_Detail (
     
     -- Cấu hình cơ bản
     cpu             VARCHAR(150)    NULL     COMMENT 'Thông số CPU',
-    ram             VARCHAR(50)     NULL     COMMENT 'Dung lượng và loại RAM',
+    ram             VARCHAR(100)    NULL     COMMENT 'Dung lượng và loại RAM',
     o_cung          VARCHAR(100)    NULL     COMMENT 'Dung lượng và loại Ổ cứng',
     man_hinh        VARCHAR(150)    NULL     COMMENT 'Kích thước, độ phân giải màn hình',
     card_do_hoa     VARCHAR(150)    NULL     COMMENT 'Card đồ họa (VGA)',
