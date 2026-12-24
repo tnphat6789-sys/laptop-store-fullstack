@@ -46,7 +46,7 @@ export default function DepositPage() {
   const refreshUserBalance = useCallback(async () => {
     if (!user?.accessToken) return;
     try {
-      const response = await apiFetch('http://localhost:5000/api/auth/me', {}, user);
+      const response = await apiFetch('/api/auth/me', {}, user);
       const result = await parseApiResponse(response);
       if (response.ok && result.success) {
         const updatedUser = { ...user, balance: Number(result.data.balance || 0) };
@@ -63,7 +63,7 @@ export default function DepositPage() {
     if (!user?.accessToken) return;
     setHistoryLoading(true);
     try {
-      const res = await apiFetch('http://localhost:5000/api/wallet/history', {}, user);
+      const res = await apiFetch('/api/wallet/history', {}, user);
       const data = await parseApiResponse(res);
       if (res.ok && data.success) {
         setHistory(data.data || []);
@@ -126,7 +126,7 @@ export default function DepositPage() {
 
     setBusy(true);
     try {
-      const res = await apiFetch('http://localhost:5000/api/wallet/deposit', {
+      const res = await apiFetch('/api/wallet/deposit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -161,7 +161,7 @@ export default function DepositPage() {
 
     setDemoBusy(true);
     try {
-      let endpoint = 'http://localhost:5000/api/wallet/deposit/demo';
+      let endpoint = '/api/wallet/deposit/demo';
       let body = {
         so_tien: finalAmount,
         phuong_thuc: paymentMethod,
@@ -169,7 +169,7 @@ export default function DepositPage() {
       };
 
       if (createdOrder?.id) {
-        endpoint = `http://localhost:5000/api/wallet/deposit/${createdOrder.id}/demo-confirm`;
+        endpoint = `/api/wallet/deposit/${createdOrder.id}/demo-confirm`;
         body = {};
       }
 

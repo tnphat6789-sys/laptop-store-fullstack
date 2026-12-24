@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { parseApiResponse, useAppContext } from '../../context/AppContext';
 import AdminSidebar from '../_components/AdminSidebar';
 
-const API = 'http://localhost:5000';
+const API = '';
 const STATUSES = [
   { value: 'cho_xac_nhan', label: 'Chờ xác nhận' },
   { value: 'da_xac_nhan', label: 'Đã xác nhận' },

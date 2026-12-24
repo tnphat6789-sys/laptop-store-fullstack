@@ -79,7 +79,7 @@ function VerifyContent() {
     setError('');
     setNotice('');
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register/confirm', {
+      const response = await fetch('/api/auth/register/confirm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code }),
@@ -108,7 +108,7 @@ function VerifyContent() {
     setError('');
     setNotice('');
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register/resend', {
+      const response = await fetch('/api/auth/register/resend', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -140,7 +140,7 @@ function VerifyContent() {
 
     setEditBusy(true);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register/update-info', {
+      const response = await fetch('/api/auth/register/update-info', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

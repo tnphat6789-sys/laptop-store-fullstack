@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { parseApiResponse } from '../context/AppContext';
 
-const API = 'http://localhost:5000';
+const API = '';
 
 export default function ForgotPasswordPage() {
   const router = useRouter();

@@ -66,7 +66,7 @@ export default function ProfilePage() {
   const refreshUserProfile = useCallback(async () => {
     if (!user?.accessToken) return;
     try {
-      const response = await apiFetch('http://localhost:5000/api/auth/me', {}, user);
+      const response = await apiFetch('/api/auth/me', {}, user);
       const result = await parseApiResponse(response);
       if (response.ok && result.success) {
         const updatedUser = {
@@ -106,7 +106,7 @@ export default function ProfilePage() {
     setSaving(true);
     setSaveError('');
     try {
-      const response = await apiFetch('http://localhost:5000/api/auth/me', {
+      const response = await apiFetch('/api/auth/me', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -158,7 +158,7 @@ export default function ProfilePage() {
       const formData = new FormData();
       formData.append('avatar', file);
 
-      const response = await fetch('http://localhost:5000/api/auth/avatar', {
+      const response = await fetch('/api/auth/avatar', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${user.accessToken}`,
@@ -189,7 +189,7 @@ export default function ProfilePage() {
     setEmailVerifyError('');
     setEmailVerifyMessage('');
     try {
-      const response = await apiFetch('http://localhost:5000/api/auth/email-verification/request', { method: 'POST' }, user);
+      const response = await apiFetch('/api/auth/email-verification/request', { method: 'POST' }, user);
       const result = await parseApiResponse(response);
       if (!response.ok || !result.success) throw new Error(result.message || 'Không thể gửi mã xác minh.');
       if (result.verified) {
@@ -213,7 +213,7 @@ export default function ProfilePage() {
     setEmailVerifyError('');
     setEmailVerifyMessage('');
     try {
-      const response = await apiFetch('http://localhost:5000/api/auth/email-verification/confirm', {
+      const response = await apiFetch('/api/auth/email-verification/confirm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: emailCode }),

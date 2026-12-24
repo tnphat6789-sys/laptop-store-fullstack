@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { parseApiResponse, useAppContext } from '../../context/AppContext';
 import AdminSidebar from '../_components/AdminSidebar';
 
-const API = 'http://localhost:5000';
+const API = '';
 
 const DEMAND_LABELS = {
   gaming: { label: 'Gaming - Đồ họa nặng', desc: 'Cấu hình khủng, card đồ họa rời, tản nhiệt tối ưu' },

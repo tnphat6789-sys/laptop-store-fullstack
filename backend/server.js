@@ -665,7 +665,12 @@ app.get('/api/san-pham', async (req, res) => {
 });
 
 // ─── Authentication API ─────────────────────────────────────
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-shop-laptop';
+const JWT_SECRET = process.env.JWT_SECRET || (
+    process.env.NODE_ENV === 'production' ? null : 'super-secret-key-shop-laptop'
+);
+if (!JWT_SECRET) {
+    throw new Error('JWT_SECRET is required in production.');
+}
 const smtpTransport = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
     ? nodemailer.createTransport({
         host: process.env.SMTP_HOST,

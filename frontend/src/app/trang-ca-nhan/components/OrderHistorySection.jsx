@@ -137,7 +137,7 @@ export default function OrderHistorySection({ user, apiFetch, onRefreshUser }) {
     setLoading(true);
     setError('');
     try {
-      const response = await apiFetch('http://localhost:5000/api/orders/my-orders', {}, user);
+      const response = await apiFetch('/api/orders/my-orders', {}, user);
       const result = await parseApiResponse(response);
       if (!response.ok || !result.success) {
         throw new Error(result.message || 'Không thể tải lịch sử đơn hàng.');
@@ -168,7 +168,7 @@ export default function OrderHistorySection({ user, apiFetch, onRefreshUser }) {
     setDetailLoading(true);
     setDetailError('');
     try {
-      const response = await apiFetch(`http://localhost:5000/api/orders/my-orders/${orderSummary.id}`, {}, user);
+      const response = await apiFetch(`/api/orders/my-orders/${orderSummary.id}`, {}, user);
       const result = await parseApiResponse(response);
       if (!response.ok || !result.success) {
         throw new Error(result.message || 'Không thể tải chi tiết đơn hàng.');
@@ -187,7 +187,7 @@ export default function OrderHistorySection({ user, apiFetch, onRefreshUser }) {
     setCancelling(true);
     setFeedback(null);
     try {
-      const response = await apiFetch(`http://localhost:5000/api/orders/my-orders/${confirmCancelOrder.id}/cancel`, {
+      const response = await apiFetch(`/api/orders/my-orders/${confirmCancelOrder.id}/cancel`, {
         method: 'PUT',
       }, user);
       const result = await parseApiResponse(response);

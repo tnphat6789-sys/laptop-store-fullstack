@@ -6,7 +6,7 @@ import Link from 'next/link';
 import AdminSidebar from '../_components/AdminSidebar';
 import { parseApiResponse, useAppContext } from '../../context/AppContext';
 
-const API = 'http://localhost:5000';
+const API = '';
 const formatPrice = value => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Number(value) || 0);
 const formatDate = value => new Date(value).toLocaleDateString('vi-VN');
 const ORDER_STATUS = {

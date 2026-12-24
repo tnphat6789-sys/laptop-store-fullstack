@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { parseApiResponse, useAppContext } from '../../context/AppContext';
 import AdminSidebar from '../_components/AdminSidebar';
 
-const API = 'http://localhost:5000';
+const API = '';
 
 const DEFAULT_ROLES = [
   { ma_role: 'qtv', ten_role: 'Quản trị viên cao nhất', quyen: ['products', 'orders', 'accounts', 'news', 'coupons', 'deposits'], is_system: 1 },

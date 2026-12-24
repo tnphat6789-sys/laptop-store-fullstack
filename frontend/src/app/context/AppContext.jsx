@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 
-const API = 'http://localhost:5000';
+const API = '';
 const API_ERROR_LABELS = {
     400: ['Dữ liệu chưa hợp lệ', 'Kiểm tra lại thông tin vừa nhập.'],
     401: ['Phiên đăng nhập hết hạn', 'Vui lòng đăng nhập lại để tiếp tục.'],

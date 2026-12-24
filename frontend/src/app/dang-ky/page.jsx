@@ -42,7 +42,7 @@ function RegisterForm() {
         sessionStorage.setItem('pending_registration_name', formData.ho_ten);
       }
 
-      const res = await fetch('http://localhost:5000/api/auth/register', {
+      const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ho_ten: formData.ho_ten, email: formData.email, mat_khau: formData.mat_khau })

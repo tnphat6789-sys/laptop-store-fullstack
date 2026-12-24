@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { parseApiResponse, useAppContext } from '../../../context/AppContext';
 import AdminSidebar from '../../_components/AdminSidebar';
 
-const API = 'http://localhost:5000';
+const API = '';
 const formatPrice = value => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(value) || 0);
 const SPECS = [
   ['CPU', 'cpu'],

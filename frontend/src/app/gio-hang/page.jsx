@@ -50,7 +50,7 @@ export default function CartPage() {
   // Tải danh sách mã ưu đãi có sẵn từ server
   useEffect(() => {
     let current = true;
-    fetch('http://localhost:5000/api/coupons')
+    fetch('/api/coupons')
       .then(res => res.json())
       .then(data => {
         if (current && data.success) {
@@ -105,7 +105,7 @@ export default function CartPage() {
     setCouponSuccess('');
 
     try {
-      const res = await apiFetch('http://localhost:5000/api/coupons/apply', {
+      const res = await apiFetch('/api/coupons/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code, tong_tien: tongTien }),
@@ -145,7 +145,7 @@ export default function CartPage() {
       const headers = { 'Content-Type': 'application/json' };
       if (user?.accessToken) headers['Authorization'] = `Bearer ${user.accessToken}`;
 
-      const res = await apiFetch('http://localhost:5000/api/order/checkout', {
+      const res = await apiFetch('/api/order/checkout', {
         method: 'POST',
         headers,
         body: JSON.stringify({

@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
 const nextConfig = {
   reactCompiler: true,
 
@@ -21,8 +23,12 @@ const nextConfig = {
   async rewrites() {
     return [
       {
+        source: '/api/:path*',
+        destination: `${API_URL}/api/:path*`,
+      },
+      {
         source: '/uploads/:path*',
-        destination: 'http://localhost:5000/uploads/:path*',
+        destination: `${API_URL}/uploads/:path*`,
       },
       {
         source: '/dangky/xacminh',
